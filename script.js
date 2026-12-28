@@ -491,3 +491,94 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Immersive website initialized successfully.");
 
 });
+// COFFEE FLAVOUR ANIMATION
+
+(() => {
+  const scene = document.querySelector("#coffeeScene");
+
+  if (!scene) return;
+
+  const flavors = [
+    {
+      name: "Caramel Latte",
+      description: "Smooth milk meets rich espresso.",
+      color: "#a76536",
+      milk: "#fff0d8",
+      label: "01 / CARAMEL"
+    },
+    {
+      name: "Vanilla Cream",
+      description: "A soft and creamy vanilla experience.",
+      color: "#b58b59",
+      milk: "#fff8e9",
+      label: "02 / VANILLA"
+    },
+    {
+      name: "Chocolate Bliss",
+      description: "Deep chocolate with silky milk.",
+      color: "#63351f",
+      milk: "#f5dfc6",
+      label: "03 / CHOCOLATE"
+    },
+    {
+      name: "Mocha Dream",
+      description: "Espresso blended with creamy cocoa.",
+      color: "#805038",
+      milk: "#f3e0c9",
+      label: "04 / MOCHA"
+    }
+  ];
+
+  const name = scene.querySelector("#flavorName");
+  const description = scene.querySelector("#flavorDescription");
+  const label = scene.querySelector("#flavorLabel");
+  const dots = scene.querySelectorAll(".flavor-dot");
+
+  let currentFlavor = 0;
+  let interval;
+
+  function changeFlavor(index) {
+    currentFlavor = index;
+
+    const flavor = flavors[index];
+
+    scene.style.setProperty("--coffee-color", flavor.color);
+    scene.style.setProperty("--milk-color", flavor.milk);
+
+    name.textContent = flavor.name;
+    description.textContent = flavor.description;
+    label.textContent = flavor.label;
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+
+    // Restart the pouring animation
+    const stream = scene.querySelector(".milk-stream");
+    stream.style.animation = "none";
+
+    requestAnimationFrame(() => {
+      stream.style.animation = "";
+    });
+  }
+
+  function startRotation() {
+    clearInterval(interval);
+
+    interval = setInterval(() => {
+      changeFlavor((currentFlavor + 1) % flavors.length);
+    }, 5000);
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const index = Number(dot.dataset.flavor);
+
+      changeFlavor(index);
+      startRotation();
+    });
+  });
+
+  changeFlavor(0);
+  startRotation();
+})();
