@@ -1,29 +1,64 @@
 
-/* =========================================
-   THE COFFEE HUB — INTERACTIVE EXPERIENCE
-   ========================================= */
+"use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // LOADING SCREEN
+  // =====================================
+  // 1. ELEMENTS
+  // =====================================
+
+  const loader = document.getElementById("loader");
+  const navbar = document.getElementById("navbar");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const navItems = document.querySelectorAll(".nav-link");
+
+  const heroVisual = document.getElementById("heroVisual");
+  const coffeeScene = document.getElementById("coffeeScene");
+
+  const cursorGlow = document.querySelector(".cursor-glow");
+  const revealElements = document.querySelectorAll(".reveal");
+  const cards = document.querySelectorAll("[data-tilt]");
+
+  const reservationForm = document.getElementById("reservationForm");
+  const dateInput = document.getElementById("date");
+  const toast = document.getElementById("toast");
+
+  // =====================================
+  // 2. LOADING SCREEN
+  // =====================================
+
+  function hideLoader() {
+    if (!loader) return;
+
+    loader.classList.add("hide");
+    document.body.classList.remove("loading");
+  }
 
   document.body.classList.add("loading");
 
-  const loader = document.getElementById("loader");
+  if (document.readyState === "complete") {
+    setTimeout(hideLoader, 700);
+  } else {
+    window.addEventListener("load", () => {
+      setTimeout(hideLoader, 700);
+    }, { once: true });
 
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      loader.classList.add("hide");
-      document.body.classList.remove("loading");
-    }, 1200);
-  });
+    // Prevent the loader from remaining forever.
+    setTimeout(hideLoader, 4000);
+  }
 
-  // NAVBAR SCROLL EFFECT
-
-  const navbar = document.getElementById("navbar");
+  // =====================================
+  // 3. NAVBAR SCROLL EFFECT
+  // =====================================
 
   function updateNavbar() {
-    navbar.classList.toggle("scrolled", window.scrollY > 40);
+    if (!navbar) return;
+
+    navbar.classList.toggle(
+      "scrolled",
+      window.scrollY > 40
+    );
   }
 
   window.addEventListener("scroll", updateNavbar, {
@@ -32,76 +67,137 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateNavbar();
 
-  // MOBILE NAVIGATION
+  // =====================================
+  // 4. MOBILE NAVIGATION
+  // =====================================
 
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-  const navItems = document.querySelectorAll(".nav-link");
+  function closeMenu() {
+    if (!navLinks || !menuToggle) return;
 
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+    navLinks.classList.remove("open");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-  });
-
-  navItems.forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-
-      navItems.forEach(item => {
-        item.classList.remove("active");
-      });
-
-      link.classList.add("active");
-    });
-  });
-
-  // CURSOR GLOW
-
-  const cursorGlow = document.querySelector(".cursor-glow");
-
-  if (window.matchMedia("(pointer: fine)").matches) {
-    window.addEventListener("mousemove", event => {
-      cursorGlow.style.left = `${event.clientX}px`;
-      cursorGlow.style.top = `${event.clientY}px`;
-    });
+    menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
   }
 
-  // HERO 3D MOUSE INTERACTION
+  if (menuToggle && navLinks) {
 
-  const heroVisual = document.getElementById("heroVisual");
-  const coffeeScene = document.getElementById("coffeeScene");
+    menuToggle.addEventListener("click", () => {
 
-  const canHover = window.matchMedia("(hover: hover)").matches;
+      const isOpen = navLinks.classList.toggle("open");
 
-  if (canHover) {
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+    });
+
+    navItems.forEach(link => {
+
+      link.addEventListener("click", () => {
+        closeMenu();
+      });
+
+    });
+
+    // Close menu when clicking outside.
+
+    document.addEventListener("click", event => {
+
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+
+    });
+
+    // Close menu using Escape.
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+
+    });
+
+  }
+
+  // =====================================
+  // 5. CURSOR GLOW
+  // =====================================
+
+  const hasFinePointer = window.matchMedia(
+    "(pointer: fine)"
+  ).matches;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (cursorGlow && hasFinePointer && !reducedMotion) {
+
+    window.addEventListener("mousemove", event => {
+
+      cursorGlow.style.left = `${event.clientX}px`;
+      cursorGlow.style.top = `${event.clientY}px`;
+
+    }, { passive: true });
+
+  }
+
+  // =====================================
+  // 6. HERO 3D MOUSE MOVEMENT
+  // =====================================
+
+  if (
+    heroVisual &&
+    coffeeScene &&
+    hasFinePointer &&
+    !reducedMotion
+  ) {
+
     heroVisual.addEventListener("mousemove", event => {
 
       const rect = heroVisual.getBoundingClientRect();
 
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
+      const mouseX =
+        (event.clientX - rect.left) / rect.width;
 
-      const rotateY = (x - 0.5) * 25;
-      const rotateX = (0.5 - y) * 18;
+      const mouseY =
+        (event.clientY - rect.top) / rect.height;
 
-      coffeeScene.style.transform =
-        `rotateY(${rotateY - 8}deg) rotateX(${rotateX}deg) translateZ(30px)`;
+      const rotateY = (mouseX - 0.5) * 25;
+      const rotateX = (0.5 - mouseY) * 18;
+
+      coffeeScene.style.transform = `
+        rotateY(${rotateY - 8}deg)
+        rotateX(${rotateX}deg)
+        translateZ(30px)
+      `;
 
     });
 
     heroVisual.addEventListener("mouseleave", () => {
+
       coffeeScene.style.transform =
         "rotateY(-12deg) rotateX(5deg)";
+
     });
+
   }
 
-  // 3D MENU CARD TILT
+  // =====================================
+  // 7. 3D MENU CARD TILT
+  // =====================================
 
-  const cards = document.querySelectorAll("[data-tilt]");
+  if (hasFinePointer && !reducedMotion) {
 
-  if (canHover) {
     cards.forEach(card => {
 
       card.addEventListener("mousemove", event => {
@@ -117,22 +213,29 @@ document.addEventListener("DOMContentLoaded", () => {
         const rotateX = (centerY - y) / 18;
         const rotateY = (x - centerX) / 18;
 
-        card.style.transform =
-          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+        card.style.transform = `
+          perspective(900px)
+          rotateX(${rotateX}deg)
+          rotateY(${rotateY}deg)
+          translateY(-5px)
+        `;
 
       });
 
       card.addEventListener("mouseleave", () => {
+
         card.style.transform =
-          "perspective(900px) rotateX(0) rotateY(0)";
+          "perspective(900px) rotateX(0deg) rotateY(0deg)";
+
       });
 
     });
+
   }
 
-  // SCROLL REVEAL ANIMATIONS
-
-  const revealElements = document.querySelectorAll(".reveal");
+  // =====================================
+  // 8. SCROLL REVEAL ANIMATIONS
+  // =====================================
 
   if ("IntersectionObserver" in window) {
 
@@ -142,8 +245,11 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach(entry => {
 
           if (entry.isIntersecting) {
+
             entry.target.classList.add("visible");
+
             observer.unobserve(entry.target);
+
           }
 
         });
@@ -151,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px"
+        rootMargin: "0px 0px -30px 0px"
       }
     );
 
@@ -160,12 +266,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   } else {
+
     revealElements.forEach(element => {
       element.classList.add("visible");
     });
+
   }
 
-  // ACTIVE NAVIGATION ON SCROLL
+  // =====================================
+  // 9. ACTIVE NAVIGATION ON SCROLL
+  // =====================================
 
   const sections = document.querySelectorAll(
     "main section[id]"
@@ -178,20 +288,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         entries.forEach(entry => {
 
-          if (entry.isIntersecting) {
+          if (!entry.isIntersecting) return;
 
-            const sectionId = entry.target.id;
+          const currentId = entry.target.id;
 
-            navItems.forEach(link => {
+          navItems.forEach(link => {
 
-              link.classList.toggle(
-                "active",
-                link.getAttribute("href") === `#${sectionId}`
-              );
+            const linkTarget = link.getAttribute("href");
 
-            });
+            link.classList.toggle(
+              "active",
+              linkTarget === `#${currentId}`
+            );
 
-          }
+          });
 
         });
 
@@ -207,75 +317,124 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  // RESERVATION DATE VALIDATION
+  // =====================================
+  // 10. LOCAL DATE VALIDATION
+  // =====================================
 
-  const dateInput = document.getElementById("date");
+  function getLocalDate() {
 
-  const today = new Date();
-  const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-  ).toISOString().split("T")[0];
+    const now = new Date();
 
-  dateInput.min = localDate;
+    const year = now.getFullYear();
 
-  // TOAST MESSAGE
+    const month = String(
+      now.getMonth() + 1
+    ).padStart(2, "0");
 
-  const toast = document.getElementById("toast");
+    const day = String(
+      now.getDate()
+    ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+  }
+
+  if (dateInput) {
+    dateInput.min = getLocalDate();
+  }
+
+  // =====================================
+  // 11. TOAST NOTIFICATION
+  // =====================================
+
   let toastTimer;
 
   function showToast(message) {
 
+    if (!toast) {
+      alert(message);
+      return;
+    }
+
     toast.textContent = message;
+
     toast.classList.add("show");
 
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
+
       toast.classList.remove("show");
+
     }, 3500);
 
   }
 
-  // RESERVATION FORM
+  // =====================================
+  // 12. RESERVATION FORM
+  // =====================================
 
-  const reservationForm =
-    document.getElementById("reservationForm");
+  if (reservationForm) {
 
-  reservationForm.addEventListener("submit", event => {
+    reservationForm.addEventListener("submit", event => {
 
-    event.preventDefault();
+      event.preventDefault();
 
-    if (!reservationForm.reportValidity()) {
-      return;
-    }
+      if (!reservationForm.reportValidity()) {
+        return;
+      }
 
-    const formData = new FormData(reservationForm);
+      const formData = new FormData(reservationForm);
 
-    const name = formData.get("name").trim();
-    const phone = formData.get("phone").trim();
-    const date = formData.get("date");
+      const name = String(
+        formData.get("name") || ""
+      ).trim();
 
-    if (!name || !phone || !date) {
-      showToast("Please complete all required fields.");
-      return;
-    }
+      const phone = String(
+        formData.get("phone") || ""
+      ).trim();
 
-    if (date < localDate) {
-      showToast("Please select a valid future date.");
-      return;
-    }
+      const date = String(
+        formData.get("date") || ""
+      );
 
-    showToast(
-      "Your details are valid! Connect a booking backend to submit your request."
-    );
+      const time = String(
+        formData.get("time") || ""
+      );
 
-    // This demo does not send or store reservation data.
-    reservationForm.reset();
-    dateInput.min = localDate;
+      if (!name || !phone || !date || !time) {
 
-  });
+        showToast("Please complete all required fields.");
 
-  // SMOOTH ANCHOR NAVIGATION
+        return;
+
+      }
+
+      if (date < getLocalDate()) {
+
+        showToast("Please select a valid reservation date.");
+
+        return;
+
+      }
+
+      showToast(
+        `Details validated successfully, ${name}! Booking backend is not connected yet.`
+      );
+
+      reservationForm.reset();
+
+      if (dateInput) {
+        dateInput.min = getLocalDate();
+      }
+
+    });
+
+  }
+
+  // =====================================
+  // 13. SMOOTH SCROLL
+  // =====================================
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
 
@@ -283,23 +442,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const targetId = link.getAttribute("href");
 
-      if (targetId === "#") return;
+      if (!targetId || targetId === "#") return;
 
       const target = document.querySelector(targetId);
 
-      if (target) {
-        event.preventDefault();
+      if (!target) return;
 
-        target.scrollIntoView({
-          behavior: window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-          ).matches ? "auto" : "smooth",
-          block: "start"
-        });
-      }
+      event.preventDefault();
+
+      target.scrollIntoView({
+
+        behavior: reducedMotion ? "auto" : "smooth",
+
+        block: "start"
+
+      });
 
     });
 
   });
+
+  // =====================================
+  // 14. IMAGE FALLBACK
+  // =====================================
+
+  document.querySelectorAll("img").forEach(img => {
+
+    img.addEventListener("error", () => {
+
+      img.style.backgroundColor = "#211913";
+      img.style.objectFit = "contain";
+
+    });
+
+  });
+
+  // =====================================
+  // 15. INITIALIZATION
+  // =====================================
+
+  updateNavbar();
+
+  console.log(
+    "%c THE COFFEE HUB ",
+    "background:#c58b55;color:#100d0b;padding:10px;font-weight:bold;"
+  );
+
+  console.log("Immersive website initialized successfully.");
 
 });
