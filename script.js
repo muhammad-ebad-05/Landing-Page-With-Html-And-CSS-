@@ -1,144 +1,114 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+const cup = document.querySelector(".coffee-cup");
+const heroVisual = document.querySelector(".hero-visual");
 
-  // FLAVOUR SWITCHING
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-  const cards = document.querySelectorAll(".flavour-card");
-  const selected = document.getElementById("selectedFlavour");
-  const coffee = document.querySelector(".coffee-surface");
-  const latte = document.querySelector(".latte-art");
-  const milk = document.querySelector(".milk-stream");
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
 
-  const flavours = {
-    vanilla: {
-      name: "Vanilla Dream",
-      coffee: "radial-gradient(ellipse,#c49a69,#754323 75%)",
-      latte: "#f0d9b4",
-      milk: "#fff4dd"
-    },
-    chocolate: {
-      name: "Chocolate Bliss",
-      coffee: "radial-gradient(ellipse,#8c492b,#32150d 75%)",
-      latte: "#c58a5b",
-      milk: "#e7c5a6"
-    },
-    caramel: {
-      name: "Golden Caramel",
-      coffee: "radial-gradient(ellipse,#c28a4d,#5a2b13 75%)",
-      latte: "#f2c47c",
-      milk: "#f7dfb5"
-    }
-  };
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
 
-  cards.forEach(card => {
-    card.addEventListener("click", () => {
-      const settings = flavours[card.dataset.flavour];
-      if (!settings) return;
+// 3D coffee cup mouse animation
+if (window.matchMedia("(hover: hover)").matches) {
+  heroVisual.addEventListener("mousemove", (event) => {
+    const rect = heroVisual.getBoundingClientRect();
 
-      cards.forEach(item => item.classList.remove("active"));
-      card.classList.add("active");
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
 
-      selected.textContent = settings.name;
-      coffee.style.opacity = "0";
-
-      setTimeout(() => {
-        coffee.style.background = settings.coffee;
-        latte.style.background = settings.latte;
-        milk.style.background =
-          `linear-gradient(${settings.milk}, #cbbca6)`;
-        coffee.style.opacity = "1";
-      }, 250);
-    });
+    cup.style.transform =
+      `rotateY(${x * 25}deg) rotateX(${-y * 20}deg)`;
   });
 
-  // 3D CUP MOUSE MOVEMENT
-
-  const stage = document.getElementById("coffeeStage");
-  const cup = document.getElementById("cupWrapper");
-
-  stage.addEventListener("mousemove", event => {
-    if (window.innerWidth <= 750) return;
-
-    const rect = stage.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-
-    cup.style.setProperty("--rx", `${(0.5-y)*15}deg`);
-    cup.style.setProperty("--ry", `${(x-0.5)*25}deg`);
+  heroVisual.addEventListener("mouseleave", () => {
+    cup.style.transform = "rotateY(0deg) rotateX(0deg)";
   });
+}
 
-  stage.addEventListener("mouseleave", () => {
-    cup.style.setProperty("--rx", "0deg");
-    cup.style.setProperty("--ry", "0deg");
+// Flavour selection
+const flavourCards = document.querySelectorAll(".flavour-card");
+const flavourMessage = document.getElementById("flavourMessage");
+
+flavourCards.forEach(card => {
+  card.addEventListener("click", () => {
+    flavourCards.forEach(item => item.classList.remove("active"));
+
+    card.classList.add("active");
+
+    const flavour = card.dataset.flavour;
+    flavourMessage.textContent = `Currently exploring: ${flavour}`;
   });
+});
 
-  // SCROLL ZOOM
+// Scroll animation for coffee cup
+window.addEventListener("scroll", () => {
+  const scrollPosition = window.scrollY;
 
-  let scrollFrame = false;
+  if (scrollPosition < window.innerHeight) {
+    const rotation = Math.min(scrollPosition * 0.04, 20);
+    const scale = Math.max(1 - scrollPosition * 0.0003, 0.85);
 
-  window.addEventListener("scroll", () => {
-    if (scrollFrame) return;
+    cup.style.scale = scale;
+    cup.style.rotate = `${rotation}deg`;
+  }
+});
 
-    scrollFrame = true;
+// Booking form
+const bookingForm = document.getElementById("bookingForm");
+const bookingDate = document.getElementById("bookingDate");
+const formMessage = document.getElementById("formMessage");
 
-    requestAnimationFrame(() => {
-      const rect = stage.getBoundingClientRect();
+// Prevent selecting a past date
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
 
-      const progress = Math.max(0, Math.min(1,
-        (window.innerHeight - rect.top) /
-        (window.innerHeight + rect.height)
-      ));
+bookingDate.min = localToday;
 
-      cup.style.setProperty("--scale", 1 + progress * .15);
+bookingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-      scrollFrame = false;
-    });
-  }, { passive: true });
+  if (!bookingForm.checkValidity()) {
+    bookingForm.reportValidity();
+    return;
+  }
 
-  // BOOKING FORM
+  const name = document.getElementById("guestName").value.trim();
+  const email = document.getElementById("guestEmail").value.trim();
+  const date = bookingDate.value;
+  const time = document.getElementById("bookingTime").value;
+  const guests = document.getElementById("guests").value;
+  const message = document.getElementById("message").value.trim();
 
-  const form = document.getElementById("bookingForm");
-  const dateInput = document.getElementById("bookingDate");
-  const message = document.getElementById("formMessage");
+  const subject = encodeURIComponent("BREW Table Reservation Request");
 
-  const today = new Date();
-  const localDate = [
-    today.getFullYear(),
-    String(today.getMonth()+1).padStart(2,"0"),
-    String(today.getDate()).padStart(2,"0")
-  ].join("-");
+  const body = encodeURIComponent(
+    `Hello BREW,\n\nI would like to request a table reservation.\n\n` +
+    `Name: ${name}\n` +
+    `Email: ${email}\n` +
+    `Date: ${date}\n` +
+    `Time: ${time}\n` +
+    `Guests: ${guests}\n` +
+    `Special Request: ${message || "None"}\n\n` +
+    `Please confirm availability.`
+  );
 
-  dateInput.min = localDate;
+  formMessage.textContent =
+    "Your email app will open with your reservation request. The booking is not confirmed until the cafe replies.";
 
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    const name = document.getElementById("guestName").value.trim();
-    const email = document.getElementById("guestEmail").value.trim();
-    const date = dateInput.value;
-    const time = document.getElementById("bookingTime").value;
-    const guests = document.getElementById("guestCount").value;
-    const note = document.getElementById("bookingNote").value.trim();
-
-    const subject = encodeURIComponent("BREW Table Reservation Request");
-
-    const body = encodeURIComponent(
-      `Reservation request\n\n` +
-      `Name: ${name}\n` +
-      `Email: ${email}\n` +
-      `Date: ${date}\n` +
-      `Time: ${time}\n` +
-      `Guests: ${guests}\n` +
-      `Special request: ${note}`
-    );
-
-    message.textContent =
-      "Opening your email app to send the reservation request...";
-
-    window.location.href =
-      `mailto:hello@brewcoffee.com?subject=${subject}&body=${body}`;
-  });
-
+  window.location.href =
+    `mailto:hello@brewcoffee.com?subject=${subject}&body=${body}`;
 });
