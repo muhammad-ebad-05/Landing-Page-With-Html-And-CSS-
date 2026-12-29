@@ -1,36 +1,199 @@
-<div class="coffee-scene" id="coffeeScene">
-  <div class="pour-title">
-    <span>THE ART OF COFFEE</span>
-    <h2 id="flavorName">Caramel Latte</h2>
-    <p id="flavorDescription">Smooth milk meets rich espresso.</p>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BREW — Experience Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">BREW<span>.</span></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#flavours">Flavours</a>
+    <a href="#story">Our Story</a>
+  </nav>
+
+  <a href="#flavours" class="nav-btn">Explore Coffee ↗</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <p class="eyebrow">CRAFTED FOR COFFEE LOVERS</p>
+
+    <h1>
+      A little sip.<br>
+      <span> A lot of magic.</span>
+    </h1>
+
+    <p class="description">
+      Discover the perfect balance of rich espresso,
+      silky milk and unforgettable flavours.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#flavours" class="primary-btn">Explore Flavours ↗</a>
+      <a href="#story" class="secondary-btn">Our Story</a>
+    </div>
+
+    <div class="hero-info">
+      <div>
+        <strong>100%</strong>
+        <small>Arabica beans</small>
+      </div>
+      <div>
+        <strong>Fresh</strong>
+        <small>Every single day</small>
+      </div>
+    </div>
   </div>
 
-  <div class="pour-stage">
-    <div class="milk-source">
-      <div class="milk-drop"></div>
-    </div>
+  <div class="coffee-stage" id="coffeeStage">
+
+    <div class="stage-glow"></div>
+
+    <div class="bean bean-one">●</div>
+    <div class="bean bean-two">●</div>
+    <div class="bean bean-three">●</div>
+    <div class="bean bean-four">●</div>
+
+    <div class="steam steam-one"></div>
+    <div class="steam steam-two"></div>
+    <div class="steam steam-three"></div>
 
     <div class="milk-stream"></div>
 
-    <div class="coffee-cup">
+    <div class="cup-shadow"></div>
+
+    <div class="cup" id="coffeeCup">
       <div class="cup-handle"></div>
 
-      <div class="coffee-liquid">
-        <div class="milk-swirl swirl-one"></div>
-        <div class="milk-swirl swirl-two"></div>
-        <div class="coffee-ripple"></div>
-      </div>
+      <div class="cup-body">
+        <div class="cup-top">
+          <div class="coffee-surface">
+            <div class="latte-art"></div>
+          </div>
+        </div>
 
-      <div class="cup-highlight"></div>
+        <div class="cup-shine"></div>
+        <div class="cup-brand">BREW</div>
+      </div>
     </div>
 
-    <div class="flavor-label" id="flavorLabel">01 / CARAMEL</div>
+    <div class="stage-label">
+      <span>01 / SIGNATURE COLLECTION</span>
+      <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+
   </div>
 
-  <div class="flavor-dots">
-    <button class="flavor-dot active" data-flavor="0" aria-label="Caramel"></button>
-    <button class="flavor-dot" data-flavor="1" aria-label="Vanilla"></button>
-    <button class="flavor-dot" data-flavor="2" aria-label="Chocolate"></button>
-    <button class="flavor-dot" data-flavor="3" aria-label="Mocha"></button>
+</section>
+
+<section class="flavours" id="flavours">
+
+  <div class="section-heading">
+    <p class="eyebrow">FIND YOUR PERFECT MATCH</p>
+    <h2>Choose your <span>mood.</span></h2>
+    <p>Three flavours. Three different experiences.</p>
   </div>
-</div>
+
+  <div class="flavour-grid">
+
+    <button class="flavour-card active"
+      data-flavour="vanilla"
+      data-name="Vanilla Dream">
+
+      <div class="flavour-visual vanilla">
+        <span>V</span>
+      </div>
+
+      <div class="flavour-details">
+        <h3>Vanilla Dream</h3>
+        <p>Soft, smooth & creamy.</p>
+        <span class="flavour-number">01</span>
+      </div>
+    </button>
+
+    <button class="flavour-card"
+      data-flavour="chocolate"
+      data-name="Chocolate Bliss">
+
+      <div class="flavour-visual chocolate">
+        <span>C</span>
+      </div>
+
+      <div class="flavour-details">
+        <h3>Chocolate Bliss</h3>
+        <p>Rich, deep & indulgent.</p>
+        <span class="flavour-number">02</span>
+      </div>
+    </button>
+
+    <button class="flavour-card"
+      data-flavour="caramel"
+      data-name="Golden Caramel">
+
+      <div class="flavour-visual caramel">
+        <span>G</span>
+      </div>
+
+      <div class="flavour-details">
+        <h3>Golden Caramel</h3>
+        <p>Sweet, warm & golden.</p>
+        <span class="flavour-number">03</span>
+      </div>
+    </button>
+
+  </div>
+
+  <p class="selected-message">
+    NOW BREWING: <span id="selectedFlavour">Vanilla Dream</span>
+  </p>
+
+</section>
+
+<section class="story" id="story">
+  <div>
+    <p class="eyebrow">MORE THAN JUST COFFEE</p>
+    <h2>Made with passion.<br><span>Served with love.</span></h2>
+  </div>
+
+  <p>
+    Every cup begins with carefully selected coffee beans,
+    perfectly roasted and blended to create a memorable
+    coffee experience.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <a href="#" class="logo">BREW<span>.</span></a>
+  <p>GOOD COFFEE. GOOD MOMENTS.</p>
+  <span>© 2026 BREW Coffee Studio</span>
+</footer>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
