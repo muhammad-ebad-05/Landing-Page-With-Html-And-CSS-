@@ -4,26 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BREW — Experience Coffee</title>
+
+  <title>BREW — Premium Coffee Experience</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-    }
-  }
-  </script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
 <header class="navbar">
-  <a href="#" class="logo">BREW<span>.</span></a>
+  <a href="#home" class="logo">BREW<span>.</span></a>
 
   <nav>
     <a href="#home">Home</a>
@@ -41,10 +37,7 @@
   <div class="hero-content">
     <p class="eyebrow">CRAFTED FOR COFFEE LOVERS</p>
 
-    <h1>
-      A little sip.<br>
-      <span> A lot of magic.</span>
-    </h1>
+    <h1>A little sip.<br><span>A lot of magic.</span></h1>
 
     <p class="description">
       Discover the perfect balance of rich espresso,
@@ -72,33 +65,42 @@
 
     <div class="stage-glow"></div>
 
-    <div class="bean bean-one">●</div>
-    <div class="bean bean-two">●</div>
-    <div class="bean bean-three">●</div>
-    <div class="bean bean-four">●</div>
+    <div class="floating-beans">
+      <span class="bean bean-1"></span>
+      <span class="bean bean-2"></span>
+      <span class="bean bean-3"></span>
+      <span class="bean bean-4"></span>
+      <span class="bean bean-5"></span>
+      <span class="bean bean-6"></span>
+    </div>
 
-    <div class="steam steam-one"></div>
-    <div class="steam steam-two"></div>
-    <div class="steam steam-three"></div>
+    <div class="steam steam-1"></div>
+    <div class="steam steam-2"></div>
+    <div class="steam steam-3"></div>
 
     <div class="milk-stream"></div>
 
-    <div class="cup-shadow"></div>
+    <div class="cup-wrapper" id="cupWrapper">
 
-    <div class="cup" id="coffeeCup">
       <div class="cup-handle"></div>
 
-      <div class="cup-body">
-        <div class="cup-top">
+      <div class="cup">
+        <div class="cup-rim">
           <div class="coffee-surface">
             <div class="latte-art"></div>
           </div>
         </div>
 
-        <div class="cup-shine"></div>
-        <div class="cup-brand">BREW</div>
+        <div class="cup-body">
+          <span class="cup-logo">BREW</span>
+        </div>
+
+        <div class="cup-bottom"></div>
       </div>
+
     </div>
+
+    <div class="cup-shadow"></div>
 
     <div class="stage-label">
       <span>01 / SIGNATURE COLLECTION</span>
@@ -119,14 +121,10 @@
 
   <div class="flavour-grid">
 
-    <button class="flavour-card active"
-      data-flavour="vanilla"
-      data-name="Vanilla Dream">
-
+    <button class="flavour-card active" data-flavour="vanilla">
       <div class="flavour-visual vanilla">
         <span>V</span>
       </div>
-
       <div class="flavour-details">
         <h3>Vanilla Dream</h3>
         <p>Soft, smooth & creamy.</p>
@@ -134,14 +132,10 @@
       </div>
     </button>
 
-    <button class="flavour-card"
-      data-flavour="chocolate"
-      data-name="Chocolate Bliss">
-
+    <button class="flavour-card" data-flavour="chocolate">
       <div class="flavour-visual chocolate">
         <span>C</span>
       </div>
-
       <div class="flavour-details">
         <h3>Chocolate Bliss</h3>
         <p>Rich, deep & indulgent.</p>
@@ -149,14 +143,10 @@
       </div>
     </button>
 
-    <button class="flavour-card"
-      data-flavour="caramel"
-      data-name="Golden Caramel">
-
+    <button class="flavour-card" data-flavour="caramel">
       <div class="flavour-visual caramel">
         <span>G</span>
       </div>
-
       <div class="flavour-details">
         <h3>Golden Caramel</h3>
         <p>Sweet, warm & golden.</p>
@@ -167,12 +157,14 @@
   </div>
 
   <p class="selected-message">
-    NOW BREWING: <span id="selectedFlavour">Vanilla Dream</span>
+    NOW BREWING:
+    <span id="selectedFlavour">Vanilla Dream</span>
   </p>
 
 </section>
 
 <section class="story" id="story">
+
   <div>
     <p class="eyebrow">MORE THAN JUST COFFEE</p>
     <h2>Made with passion.<br><span>Served with love.</span></h2>
@@ -183,17 +175,16 @@
     perfectly roasted and blended to create a memorable
     coffee experience.
   </p>
+
 </section>
 
 </main>
 
 <footer>
-  <a href="#" class="logo">BREW<span>.</span></a>
+  <a href="#home" class="logo">BREW<span>.</span></a>
   <p>GOOD COFFEE. GOOD MOMENTS.</p>
   <span>© 2026 BREW Coffee Studio</span>
 </footer>
-
-<script type="module" src="script.js"></script>
 
 </body>
 </html>
