@@ -4,336 +4,301 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BREW — Coffee & Good Moments</title>
-  <link rel="stylesheet" href="style.css">
+  <title>BREW — Coffee Experience</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="navbar">
-  <a href="#home" class="logo">BREW<span>.</span></a>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#home" class="logo">BREW<span>.</span></a>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#menu">Menu</a>
-    <a href="#about">About</a>
-    <a href="#flavours">Flavours</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <nav id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#flavours">Flavours</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-  <a href="#booking" class="nav-btn">Book a Table ↗</a>
-</header>
+    <a href="#booking" class="nav-btn">Book a Table</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
 
-<!-- HERO -->
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">A BETTER WAY TO START YOUR DAY</p>
+      <h1>Life Begins<br>After <span>Coffee.</span></h1>
+      <p class="hero-description">
+        Discover the art of exceptional coffee.
+        Freshly brewed, carefully crafted and made for you.
+      </p>
 
-<section class="hero" id="home">
-
-  <div class="hero-content">
-    <p class="eyebrow">WELCOME TO BREW COFFEE STUDIO</p>
-
-    <h1>A little sip.<br><span>A lot of magic.</span></h1>
-
-    <p class="description">
-      Experience exceptional coffee, handcrafted drinks
-      and beautiful moments in every single cup.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#menu" class="primary-btn">Explore Menu ↗</a>
-      <a href="#booking" class="secondary-btn">Reserve a Table</a>
+      <div class="hero-buttons">
+        <a href="#menu" class="primary-btn">Explore Menu</a>
+        <a href="#about" class="secondary-btn">Our Story ↗</a>
+      </div>
     </div>
 
-    <div class="hero-info">
-      <div><strong>100%</strong><small>Arabica Beans</small></div>
-      <div><strong>Fresh</strong><small>Every Single Day</small></div>
+    <div class="hero-visual">
+      <div class="coffee-glow"></div>
+
+      <div class="coffee-cup">
+        <div class="steam steam-one"></div>
+        <div class="steam steam-two"></div>
+        <div class="steam steam-three"></div>
+        <div class="coffee-surface"></div>
+        <div class="cup-logo">BREW</div>
+        <div class="cup-handle"></div>
+      </div>
+
+      <div class="milk-stream"></div>
+
+      <span class="bean bean-one">☕</span>
+      <span class="bean bean-two">✦</span>
+      <span class="bean bean-three">✦</span>
+      <span class="bean bean-four">☕</span>
+    </div>
+
+    <div class="hero-bottom">
+      <span>SCROLL TO DISCOVER</span>
+      <span>EST. 2024 — COFFEE CULTURE</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      FRESH COFFEE ✦ GOOD VIBES ✦ GREAT TASTE ✦
+      FRESH COFFEE ✦ GOOD VIBES ✦ GREAT TASTE ✦
     </div>
   </div>
 
-  <div class="coffee-stage" id="coffeeStage">
+  <!-- MENU -->
+  <section class="section menu-section" id="menu">
+    <div class="section-heading">
+      <p class="eyebrow">OUR SPECIALITIES</p>
+      <h2>Explore Our <span>Menu.</span></h2>
+      <p>Every cup tells a delicious story.</p>
+    </div>
 
-    <div class="stage-glow"></div>
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Iced coffee">
+        <div class="menu-info">
+          <div><h3>Iced Coffee</h3><p>Chilled, smooth and refreshing.</p></div>
+          <strong>Rs. 450</strong>
+        </div>
+      </article>
 
-    <div class="bean bean-1"></div>
-    <div class="bean bean-2"></div>
-    <div class="bean bean-3"></div>
-    <div class="bean bean-4"></div>
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700" alt="Cappuccino">
+        <div class="menu-info">
+          <div><h3>Cappuccino</h3><p>Rich espresso with creamy foam.</p></div>
+          <strong>Rs. 500</strong>
+        </div>
+      </article>
 
-    <div class="steam steam-1"></div>
-    <div class="steam steam-2"></div>
-    <div class="steam steam-3"></div>
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="Espresso">
+        <div class="menu-info">
+          <div><h3>Espresso</h3><p>Bold flavour, classic experience.</p></div>
+          <strong>Rs. 350</strong>
+        </div>
+      </article>
 
-    <div class="milk-stream"></div>
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=700" alt="Latte">
+        <div class="menu-info">
+          <div><h3>Creamy Latte</h3><p>Silky milk meets rich espresso.</p></div>
+          <strong>Rs. 480</strong>
+        </div>
+      </article>
 
-    <div class="cup-wrapper" id="cupWrapper">
-      <div class="cup-handle"></div>
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=700" alt="Mocha">
+        <div class="menu-info">
+          <div><h3>Chocolate Mocha</h3><p>Chocolate with a coffee twist.</p></div>
+          <strong>Rs. 550</strong>
+        </div>
+      </article>
 
-      <div class="cup">
-        <div class="cup-rim">
-          <div class="coffee-surface">
-            <div class="latte-art"></div>
-          </div>
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700" alt="Caramel coffee">
+        <div class="menu-info">
+          <div><h3>Caramel Coffee</h3><p>Sweet caramel, perfect balance.</p></div>
+          <strong>Rs. 520</strong>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about-section" id="about">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000" alt="Coffee shop interior">
+      <div class="image-label">MADE WITH PASSION.</div>
+    </div>
+
+    <div class="about-content">
+      <p class="eyebrow">OUR STORY</p>
+      <h2>More Than Just <span>A Coffee Shop.</span></h2>
+      <p>
+        At BREW, coffee is more than a drink. It's a moment to pause,
+        connect and enjoy something special.
+      </p>
+      <p>
+        We believe in quality ingredients, carefully crafted flavours
+        and an atmosphere that makes every visit memorable.
+      </p>
+      <a href="#booking" class="primary-btn">Visit Our Cafe ↗</a>
+    </div>
+  </section>
+
+  <!-- FLAVOURS -->
+  <section class="section flavours-section" id="flavours">
+    <div class="section-heading">
+      <p class="eyebrow">FIND YOUR FAVOURITE</p>
+      <h2>Choose Your <span>Flavour.</span></h2>
+      <p>Three unique tastes, one unforgettable experience.</p>
+    </div>
+
+    <div class="flavour-grid">
+      <button class="flavour-card active" data-flavour="Vanilla">
+        <span class="flavour-number">01</span>
+        <span class="flavour-icon">✦</span>
+        <h3>Vanilla</h3>
+        <p>Soft, smooth and beautifully balanced.</p>
+      </button>
+
+      <button class="flavour-card" data-flavour="Chocolate">
+        <span class="flavour-number">02</span>
+        <span class="flavour-icon">✦</span>
+        <h3>Chocolate</h3>
+        <p>Deep, rich and full of character.</p>
+      </button>
+
+      <button class="flavour-card" data-flavour="Caramel">
+        <span class="flavour-number">03</span>
+        <span class="flavour-icon">✦</span>
+        <h3>Caramel</h3>
+        <p>Sweet notes with a golden finish.</p>
+      </button>
+    </div>
+
+    <p class="flavour-message" id="flavourMessage">
+      Currently exploring: Vanilla
+    </p>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section booking-section" id="booking">
+    <div class="booking-content">
+      <p class="eyebrow">YOUR TABLE IS WAITING</p>
+      <h2>Let's Make It <span>Special.</span></h2>
+      <p>
+        Planning a coffee date or catching up with friends?
+        Reserve your table at BREW.
+      </p>
+
+      <div class="booking-details">
+        <p>✦ Freshly brewed coffee</p>
+        <p>✦ Comfortable atmosphere</p>
+        <p>✦ A memorable experience</p>
+      </div>
+    </div>
+
+    <form class="booking-form" id="bookingForm">
+      <h3>Book Your Table</h3>
+
+      <label for="guestName">Your Name</label>
+      <input type="text" id="guestName" placeholder="Enter your name" required>
+
+      <label for="guestEmail">Email Address</label>
+      <input type="email" id="guestEmail" placeholder="Enter your email" required>
+
+      <div class="form-row">
+        <div>
+          <label for="bookingDate">Date</label>
+          <input type="date" id="bookingDate" required>
         </div>
 
-        <div class="cup-body">
-          <span class="cup-logo">BREW</span>
+        <div>
+          <label for="bookingTime">Time</label>
+          <input type="time" id="bookingTime" required>
         </div>
       </div>
+
+      <label for="guests">Number of Guests</label>
+      <select id="guests" required>
+        <option value="">Select guests</option>
+        <option>1 Guest</option>
+        <option>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+        <option>5 Guests</option>
+        <option>6 Guests</option>
+      </select>
+
+      <label for="message">Special Request</label>
+      <textarea id="message" rows="3" placeholder="Anything we should know?"></textarea>
+
+      <button type="submit" class="primary-btn booking-submit">
+        Request Reservation ↗
+      </button>
+
+      <p class="form-message" id="formMessage" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="section-heading">
+      <p class="eyebrow">COME SAY HELLO</p>
+      <h2>Let's <span>Connect.</span></h2>
+      <p>We would love to hear from you.</p>
     </div>
 
-    <div class="cup-shadow"></div>
-    <div class="stage-label">SIGNATURE COFFEE COLLECTION</div>
-
-  </div>
-</section>
-
-<!-- MARQUEE -->
-
-<div class="marquee">
-  <div class="marquee-track">
-    FRESH COFFEE ✦ GOOD VIBES ✦ PERFECT MOMENTS ✦
-    FRESH COFFEE ✦ GOOD VIBES ✦ PERFECT MOMENTS ✦
-  </div>
-</div>
-
-<!-- MENU -->
-
-<section class="menu-section" id="menu">
-
-  <div class="section-heading">
-    <p class="eyebrow">OUR SIGNATURE SELECTION</p>
-    <h2>Explore our <span>menu.</span></h2>
-    <p>Carefully crafted drinks for every mood.</p>
-  </div>
-
-  <div class="menu-grid">
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Caramel coffee">
-      <div class="menu-info">
-        <span>BEST SELLER</span>
-        <h3>Caramel Latte</h3>
-        <p>Espresso, silky milk and caramel.</p>
-        <strong>Rs. 650</strong>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700" alt="Cappuccino">
-      <div class="menu-info">
-        <span>CLASSIC</span>
-        <h3>Cappuccino</h3>
-        <p>Rich espresso with creamy foam.</p>
-        <strong>Rs. 550</strong>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700" alt="Iced coffee">
-      <div class="menu-info">
-        <span>REFRESHING</span>
-        <h3>Iced Coffee</h3>
-        <p>Cold coffee with smooth milk.</p>
-        <strong>Rs. 600</strong>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700" alt="Chocolate coffee">
-      <div class="menu-info">
-        <span>FAVOURITE</span>
-        <h3>Mocha Bliss</h3>
-        <p>Chocolate meets premium espresso.</p>
-        <strong>Rs. 700</strong>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700" alt="Espresso">
-      <div class="menu-info">
-        <span>PURE COFFEE</span>
-        <h3>Classic Espresso</h3>
-        <p>Bold, rich and perfectly balanced.</p>
-        <strong>Rs. 400</strong>
-      </div>
-    </article>
-
-    <article class="menu-card">
-      <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700" alt="Vanilla latte">
-      <div class="menu-info">
-        <span>SMOOTH</span>
-        <h3>Vanilla Latte</h3>
-        <p>Sweet vanilla with creamy espresso.</p>
-        <strong>Rs. 650</strong>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="menu-note">Sample menu and prices — replace with your actual offerings.</p>
-
-</section>
-
-<!-- ABOUT -->
-
-<section class="about-section" id="about">
-
-  <div class="about-image">
-    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000" alt="Coffee shop interior">
-  </div>
-
-  <div class="about-content">
-    <p class="eyebrow">OUR STORY</p>
-    <h2>More than coffee.<br><span>It's a feeling.</span></h2>
-
-    <p>
-      At BREW, coffee is not just a drink.
-      It's a moment to slow down, connect and enjoy.
-      We believe every cup deserves passion,
-      quality and a little creativity.
-    </p>
-
-    <a href="#booking" class="primary-btn">Visit Our Cafe ↗</a>
-  </div>
-
-</section>
-
-<!-- FLAVOURS -->
-
-<section class="flavours" id="flavours">
-
-  <div class="section-heading">
-    <p class="eyebrow">FIND YOUR PERFECT MATCH</p>
-    <h2>Choose your <span>mood.</span></h2>
-    <p>Three flavours. Three experiences.</p>
-  </div>
-
-  <div class="flavour-grid">
-
-    <button class="flavour-card active" data-flavour="vanilla">
-      <div class="flavour-visual vanilla"><span>V</span></div>
-      <h3>Vanilla Dream</h3>
-      <p>Soft, smooth & creamy.</p>
-    </button>
-
-    <button class="flavour-card" data-flavour="chocolate">
-      <div class="flavour-visual chocolate"><span>C</span></div>
-      <h3>Chocolate Bliss</h3>
-      <p>Rich, deep & indulgent.</p>
-    </button>
-
-    <button class="flavour-card" data-flavour="caramel">
-      <div class="flavour-visual caramel"><span>G</span></div>
-      <h3>Golden Caramel</h3>
-      <p>Sweet, warm & golden.</p>
-    </button>
-
-  </div>
-
-  <p class="selected-message">
-    NOW BREWING: <span id="selectedFlavour">Vanilla Dream</span>
-  </p>
-
-</section>
-
-<!-- BOOKING -->
-
-<section class="booking-section" id="booking">
-
-  <div class="booking-content">
-    <p class="eyebrow">YOUR TABLE IS WAITING</p>
-    <h2>Make it a<br><span>coffee date.</span></h2>
-    <p>
-      Gather your favourite people, enjoy handcrafted
-      coffee and create beautiful memories.
-    </p>
-
-    <div class="booking-detail">
-      <span>MON – SUN</span>
-      <strong>10:00 AM – 11:00 PM</strong>
-    </div>
-  </div>
-
-  <form class="booking-form" id="bookingForm">
-
-    <h3>Reserve Your Table</h3>
-
-    <label for="guestName">Your Name</label>
-    <input id="guestName" type="text" placeholder="Enter your name" required>
-
-    <label for="guestEmail">Email Address</label>
-    <input id="guestEmail" type="email" placeholder="Enter your email" required>
-
-    <div class="form-row">
-      <div>
-        <label for="bookingDate">Date</label>
-        <input id="bookingDate" type="date" required>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span>01</span>
+        <h3>Visit Us</h3>
+        <p>Your Coffee Street, Karachi, Pakistan</p>
       </div>
 
-      <div>
-        <label for="bookingTime">Time</label>
-        <select id="bookingTime" required>
-          <option value="">Select time</option>
-          <option>10:00 AM</option>
-          <option>12:00 PM</option>
-          <option>02:00 PM</option>
-          <option>04:00 PM</option>
-          <option>06:00 PM</option>
-          <option>08:00 PM</option>
-          <option>10:00 PM</option>
-        </select>
+      <div class="contact-card">
+        <span>02</span>
+        <h3>Email Us</h3>
+        <p>hello@brewcoffee.com</p>
+      </div>
+
+      <div class="contact-card">
+        <span>03</span>
+        <h3>Opening Hours</h3>
+        <p>Monday – Sunday<br>10:00 AM – 11:00 PM</p>
       </div>
     </div>
+  </section>
 
-    <label for="guestCount">Number of Guests</label>
-    <select id="guestCount" required>
-      <option value="">Select guests</option>
-      <option>1 Person</option>
-      <option>2 People</option>
-      <option>3 People</option>
-      <option>4 People</option>
-      <option>5 People</option>
-      <option>6 People</option>
-    </select>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="#home" class="logo">BREW<span>.</span></a>
+      <p>Good coffee. Good moments. Great memories.</p>
+      <a href="#booking" class="footer-link">Book Your Table ↗</a>
+    </div>
 
-    <label for="bookingNote">Special Request (Optional)</label>
-    <textarea id="bookingNote" placeholder="Any special request?"></textarea>
+    <div class="footer-bottom">
+      <p>© 2026 BREW Coffee. All rights reserved.</p>
+      <a href="#home">Back to Top ↑</a>
+    </div>
+  </footer>
 
-    <button type="submit" class="primary-btn booking-submit">
-      Request Reservation ↗
-    </button>
-
-    <p class="form-message" id="formMessage" aria-live="polite"></p>
-
-  </form>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact-section" id="contact">
-
-  <div>
-    <p class="eyebrow">COME SAY HELLO</p>
-    <h2>Let's make<br><span>your day better.</span></h2>
-  </div>
-
-  <div class="contact-details">
-    <p><span>EMAIL</span> hello@brewcoffee.com</p>
-    <p><span>PHONE</span> +92 300 0000000</p>
-    <p><span>LOCATION</span> Karachi, Pakistan</p>
-  </div>
-
-</section>
-
-<footer>
-  <a href="#home" class="logo">BREW<span>.</span></a>
-  <p>GOOD COFFEE. GOOD MOMENTS.</p>
-  <span>© 2026 BREW Coffee Studio</span>
-</footer>
-
+  <script src="script.js"></script>
 </body>
 </html>
